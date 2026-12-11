@@ -8,11 +8,8 @@
   xmlns:cjc="urn:elec:cjc"
   xmlns:epub="http://www.idpf.org/2007/ops"
   exclude-result-prefixes="tei xs bib cjc epub">
-  <!-- CJC (Corpus Juris Civilis) : surcharge de hteiml, réécrite le 28/10/2026 en partant du rendu
-       hteiml nu (la feuille précédente ne gardait plus que des modèles désactivés). Une seule feuille
-       pour les 48 ressources : éditions (Jostice et plet, Code, Codi, Digeste, Authentiques,
-       Institutes, Tres libri) et notices descriptives des traductions (description de manuscrits).
-       La présentation est portée par la CSS (cjc.customCss.css). -->
+  <!-- CJC (Corpus Juris Civilis) : surcharge de hteiml, une feuille pour les 48 ressources (éditions et notices descriptives
+       des traductions) ; la présentation est portée par la CSS (cjc.customCss.css). -->
 
   <!-- ==== 0. DÉCLARATIONS : imports, sortie, paramètres, variables, clés, fonctions ==== -->
   <xsl:import href="../../renderers/hteiml/xsl/tei2html.xsl"/>
@@ -24,10 +21,8 @@
   <xsl:variable name="cjc-images" select="'../../images/cjc/'"/>
 
   <!-- ==== 1. HISTORIQUE : surcharge reprise de la feuille précédente (notices) ==== -->
-  <!-- Contenu des manuscrits (msItem) : la grille « Locus / Incipit » de la feuille d'août 2026 est
-       gardée. Un msItem qui regroupe des msItem sans petits-enfants (une « section ») donne son
-       en-tête puis un tableau, une ligne par sous-item ; un groupe de groupes s'ouvre seulement ;
-       un msItem isolé directement sous msContents fait un tableau d'une ligne. -->
+  <!-- Contenu des manuscrits (msItem) en grille « Locus / Incipit » : une section donne son en-tête puis un tableau,
+       une ligne par sous-item ; un groupe de groupes s'ouvre seulement ; un msItem isolé fait un tableau d'une ligne. -->
   <xsl:template match="tei:msItem[tei:msItem/tei:msItem]" priority="30">
     <section class="msItem">
       <xsl:call-template name="cjc-msitem-tete"/>
@@ -99,15 +94,11 @@
   </xsl:template>
 
   <!-- ==== 2. BLOCS HTEIML GÉNÉRIQUES : enveloppe dts:wrapper, notes, apparat critique, bibliographie (listBibl) ==== -->
-  <!-- 2026-11-17 : chaque note et variante porte son numéro dans le TEI (@n), celui que calculait la feuille :
-       variantes en lettres (notes « lemme] », place="bottom", faits de copie… et app à lemme), notes en chiffres,
-       notes de l'éditeur en romains. hteiml range seul les variantes (note ou app à @n lettre) dans p.apparatus et
-       les notes en pied de page : les modèles wrapper, note-n, footnotes et le tri cjc:var sont retirés. -->
-  <!-- Entrée d'apparat (modèle de hteiml repris) : la ponctuation finale (« . ») va DANS l'entrée. hteiml
-       la mettait après, hors du span ; le bloc commun met chaque entrée sur sa ligne (display: block) :
-       le point isolé faisait une ligne presque vide entre deux variantes (Tancrède, notice). -->
+  <!-- Numéros des notes et variantes lus dans le TEI (@n) : variantes en lettres, notes en chiffres, notes de l'éditeur en romains ;
+       hteiml range les variantes dans p.apparatus et les notes en pied de page. -->
+  <!-- Entrée d'apparat (modèle de hteiml repris) : la ponctuation finale va dans l'entrée, que le bloc commun met sur sa ligne. -->
   <xsl:template name="note-inline">
-    <!-- 2026-11-17 : app sans lemme (leçons citées dans les notices, rendues en ligne) et app emboîtée (décrite dans
+    <!-- App sans lemme (leçons citées dans les notices, rendues en ligne) et app emboîtée (décrite dans
          l'entrée de celle qui la contient) : pas d'entrée d'apparat (hteiml prend tous les app). -->
     <xsl:if test="not(self::tei:app[not(tei:lem) or ancestor::tei:app])">
     <!-- identifiant de la note -->
@@ -168,8 +159,7 @@
         </xsl:when>
         <xsl:otherwise>. </xsl:otherwise>
       </xsl:choose></xsl:variable>
-      <!-- 2026-10-29 (relecture de Maxime, app5 du Codi l. 3 : « espace ») : le blanc qui termine l'entrée (retour à la
-           ligne du TEI avant </note>, 32 entrées : « damediex O / AFL . ») n'est pas recopié devant le point ajouté. -->
+      <!-- Le blanc qui termine l'entrée n'est pas recopié devant le point ajouté. -->
       <xsl:for-each select="$html/node()">
         <xsl:choose>
           <xsl:when test="self::*">
@@ -184,11 +174,8 @@
     </xsl:if>
     </xsl:if>
   </xsl:template>
-  <!-- 2026-10-29 — ENTRÉE D'APPARAT DU CODI (seuls <app> à lemme du corpus, 1 000 cas). hteiml recopiait le lemme
-       tel qu'il est balisé dans le texte : « majors] : major[…] H » (deux séparateurs), « Omis » pour une lacune, et,
-       quand la variante est décrite DANS le lemme (correction, exponctuation, ajout : 630 cas sans <rdg>), une entrée
-       qui ne disait rien (« fermances. »). Entrée refaite : lemme tel qu'on le lit] leçons et sigles (« om. » si vide) ;
-       sinon ce que montre le manuscrit (« persones exponctué, fermances ajouté H », « edendo H »). -->
+  <!-- Entrée d'apparat du Codi (<app> à lemme) : lemme tel qu'on le lit] leçons et sigles (« om. » si vide) ;
+       sinon ce que montre le manuscrit (« persones exponctué, fermances ajouté H »). -->
   <xsl:function name="cjc:sigles" as="xs:string">
     <xsl:param name="w"/>
     <xsl:sequence select="string-join(tokenize(normalize-space(translate(string($w), ',#', '  ')), ' '), '')"/>
@@ -282,16 +269,11 @@
     <xsl:apply-templates select="tei:lem"/>
   </xsl:template>
 
-  <!-- 2026-10-29 — INSTITUTES (fr. 1064). « Le projet a pour but de donner la leçon de C » (teiHeader) : chaque
-       <choice> réunit la leçon de C (sic source="#C"), celle de l'édition Olivier-Martin (sic resp="#ed") et parfois
-       une correction (corr). Leçon retenue dans le texte (la correction, sinon C), les autres en infobulle : voir
-       « INFOBULLES DES <choice> » en section 3 (modèle commun à tout le corpus). -->
+  <!-- Institutes (fr. 1064) : chaque <choice> réunit la leçon de C, celle de l'édition Olivier-Martin et parfois une correction ;
+       leçon retenue dans le texte (la correction, sinon C), les autres en infobulle (voir « Infobulles des <choice> »). -->
 
-  <!-- 2026-10-29 — LEÇONS CITÉES DANS LES NOTICES. Dans les notices, <app> sans <lem> (847 cas, aucun dans les
-       éditions) ne fait pas apparat : il cite des leçons dans le texte (« Fautes communes AFL : Auth. 81.pr
-       desordeneement AFL / desanorrement O / lat. inornatum »). hteiml le remplaçait par un appel en lettre et
-       renvoyait les leçons en pied de page (« [a] s'oppose à [b] »). Rendu en ligne : chaque leçon suivie de ses
-       sigles en italique, leçons séparées par « / », leçon latine sans témoin précédée de « lat. ». -->
+  <!-- Leçons citées dans les notices (<app> sans <lem>) : rendues en ligne, chaque leçon suivie de ses sigles en italique,
+       séparées par « / », leçon latine sans témoin précédée de « lat. ». -->
   <xsl:template match="tei:app[not(tei:lem)]" priority="30">
     <span class="lecons">
       <xsl:for-each select="tei:rdg">
@@ -312,15 +294,9 @@
     </span>
   </xsl:template>
 
-  <!-- Titres : modèle head de hteiml repris à l'identique, sauf le plafond. hteiml testait « $level > 7 » et
-       sortait donc des <h7> pour les div profondes des notices (HTML s'arrête à h6 ; dots-vue :
-       « Failed to resolve component: h7 »). -->
-  <!-- 2026-10-29 (relecture de Maxime, critères d'édition du Codi : « titres : homogénéiser, h1 puis h2 à h6 ») :
-       hteiml compte TOUS les ancêtres TEI (moins 2) ; dans un fragment DoTS le compte dépend de l'enveloppe : les
-       sections de premier rang d'un <front> sortaient en h1 comme le titre de la page (13 h1 sur la page), et une
-       div sans titre faisait sauter un niveau. Niveau = nombre de sections titrées qui contiennent le titre, plus un
-       dans le corps d'un texte dont le titre est dans le <front> : le titre de la page en h1, ses sections en h2,
-       puis h3… -->
+  <!-- Titres : modèle head de hteiml repris, plafonné à h6. -->
+  <!-- Niveau du titre = nombre de sections titrées qui le contiennent, plus un dans le corps d'un texte dont le titre
+       est dans le <front> : titre de la page en h1, ses sections en h2 à h6. -->
   <!-- Même règle dans cid.xsl. -->
   <!-- Titres de figure, de tableau, de liste et de distribution : modèles de hteiml (la feuille du corpus passerait devant). -->
   <xsl:template match="tei:head[not(parent::tei:figure | parent::tei:table | parent::tei:list | parent::tei:castGroup)]">
@@ -357,15 +333,13 @@
     </xsl:if>
   </xsl:template>
 
-  <!-- 2026-10-29 : note dans une référence (Digestum vetus, « Bien qu'elles aient fait l'objet… ») : hteiml l'écrivait
+  <!-- Note dans une référence (Digestum vetus, « Bien qu'elles aient fait l'objet… ») : hteiml l'écrivait
        en ligne ET la listait en pied de page sans appel (note 747 orpheline) ; appel ordinaire. -->
   <xsl:template match="tei:bibl/tei:note" priority="5">
     <xsl:call-template name="noteref"/>
   </xsl:template>
 
-  <!-- Leçon retenue : hteiml la fait toujours précéder d'une espace insécable, qui doublait le blanc
-       déjà présent dans le texte (« sunt  majors », Codi). Espace seulement si le texte précédent
-       finit sur un caractère (ni blanc ni apostrophe). -->
+  <!-- Leçon retenue : espace insécable devant seulement si le texte précédent finit sur un caractère (ni blanc ni apostrophe). -->
   <xsl:template match="tei:lem">
     <xsl:variable name="prev" select="string(../preceding-sibling::node()[1])"/>
     <xsl:if test="$prev != '' and matches($prev, '[^\s''’]$')">
@@ -377,23 +351,17 @@
     </span>
   </xsl:template>
 
-  <!-- Blanc de mise en forme du TEI entre deux éléments (« </lang>⏎   <persName> ») : dots-vue retire les
-       nœuds texte faits seulement de blancs et d'un retour à la ligne, et collait les mots
-       (« françaiseanonyme »). Ramené à une espace, que dots-vue garde. -->
+  <!-- Blanc de mise en forme du TEI entre deux éléments : ramené à une espace, que dots-vue garde. -->
   <xsl:template match="text()[not(normalize-space())][contains(., '&#10;')]">
     <xsl:text> </xsl:text>
   </xsl:template>
 
   <!-- ==== 3. PROPRE AU PROJET ==== -->
-  <!-- 2026-10-30 : réclames (fw type="catchword", 10, Codi) : elles se lisaient comme du texte (« [f. 18v] .II. par ques
-       il puet demander doner tel mari… ») ; marquées « [réclame : …] », en gris (CSS). -->
+  <!-- Réclames (fw type="catchword") : marquées « [réclame : …] », en gris (CSS). -->
   <xsl:template match="tei:fw[@type = 'catchword']" priority="20">
     <span class="reclame" title="Réclame en bas de page du manuscrit">[réclame : <xsl:apply-templates/>]</span>
   </xsl:template>
-  <!-- 2026-10-29 — ABRÉVIATIONS DÉVELOPPÉES (spécimens des notices, 10 000 <expan>). hteiml mettait le mot entier entre
-       crochets (« [p<ins>ar</ins>tie] »), ce qui se confondait avec les repères [1], [pr.] et les restitutions. Les notices
-       comptent les lettres développées « en caractères italiques » (coefficient d'abréviation, notice de Tancrède) :
-       mot sans crochets, lettres développées en italique. -->
+  <!-- Abréviations développées (<expan>) : mot sans crochets, lettres développées en italique. -->
   <xsl:template match="tei:expan[not(parent::tei:choice)]" priority="5">
     <xsl:apply-templates/>
   </xsl:template>
@@ -401,12 +369,8 @@
     <i class="ex"><xsl:apply-templates/></i>
   </xsl:template>
 
-  <!-- 2026-10-29 — SUBDIVISIONS NUMÉROTÉES EN LISTE. Code, Digeste, Tres libri et spécimens des notices mettent
-       plusieurs subdivisions dans un même <p> (« [pr.] … [1] … [2] … [3.1] … », 3 400 repères en cours de
-       paragraphe) : un bloc illisible. Demande de Maxime : « faut avoir une liste ». Chaque repère <label>[…]</label>
-       ouvre une ligne (un <p class="repere">, repère en tête) ; ce qui précède le premier repère (rubrique) garde sa
-       ligne. Les <p> qui commencent déjà par leur repère (Codi, Authentiques) prennent la même forme.
-       Hors description de manuscrit (« <label>Écriture</label> »). -->
+  <!-- Subdivisions numérotées dans un même <p> (« [pr.] … [1] … [2] ») : chaque repère <label> ouvre une ligne (p.repere) ;
+       ce qui précède le premier repère garde sa ligne ; les <p> qui commencent par leur repère prennent la même forme. -->
   <xsl:function name="cjc:repere" as="xs:boolean">
     <xsl:param name="l" as="node()"/>
     <xsl:sequence select="exists($l/self::tei:label[matches(normalize-space(.), '^[^\[]{0,2}\[.*$')])"/>
@@ -423,9 +387,8 @@
     </xsl:for-each-group>
   </xsl:template>
 
-  <!-- Description de manuscrit d'une notice (msDesc sous un div) : hteiml en faisait un seul
-       paragraphe en italique, texte brut. Rendu par rubriques : cote, contenu, description
-       matérielle, histoire, bibliographie (module commun). -->
+  <!-- Description de manuscrit d'une notice (msDesc sous un div) : rendue par rubriques (cote, contenu, description
+       matérielle, histoire, bibliographie par le module commun). -->
   <xsl:template match="tei:msDesc[parent::tei:div]" priority="5">
     <div class="msDesc">
       <xsl:if test="@xml:id"><xsl:attribute name="id" select="@xml:id"/></xsl:if>
@@ -433,9 +396,8 @@
       <xsl:apply-templates select="* except tei:msIdentifier"/>
     </div>
   </xsl:template>
-  <!-- Cote en tête de notice : l'intertitre (head du div) la donne déjà ; on n'ajoute que le sigle
-       (msName type="sigle" ou altIdentifier, qui porte ici le sigle et non une ancienne cote). La cote
-       entière n'est écrite qu'en l'absence d'intertitre. -->
+  <!-- Cote en tête de notice : seulement le sigle (msName type="sigle" ou altIdentifier) quand l'intertitre donne la cote ;
+       la cote entière en l'absence d'intertitre. -->
   <xsl:template match="tei:msIdentifier" mode="cjc-cote">
     <xsl:variable name="sigles" select="distinct-values((tei:msName[@type = 'sigle'], tei:altIdentifier/tei:idno)[normalize-space()] ! normalize-space(.))"/>
     <xsl:variable name="avec-cote" select="not(../../tei:head[normalize-space()])"/>
@@ -615,9 +577,7 @@
   <!-- Changements de main, début et fin de lacune (Codi, l. 3) : jalons sans texte (hteiml les signalait en rouge). -->
   <xsl:template match="tei:handShift | tei:lacunaStart | tei:lacunaEnd" priority="2"/>
 
-  <!-- 2026-10-29 — REPÈRES DE FOLIO SANS IMAGE (relecture de Maxime, Codi : « folio 4 → pourquoi c'est un lien
-       cliquable »). Aucun <pb> du corpus n'a de @facs : hteiml en faisait un lien vers lui-même (href="#pbf. 4r"),
-       qui n'ouvrait rien. Repère simple (span), même texte, même identifiant (les liens « #pbf. 4r » arrivent toujours). -->
+  <!-- Repères de folio sans image (<pb> sans @facs) : span, même texte, même identifiant. -->
   <xsl:template match="tei:pb[not(@facs)]" priority="5">
     <xsl:variable name="h"><xsl:next-match/></xsl:variable>
     <xsl:for-each select="$h/node()">
@@ -629,30 +589,24 @@
       </xsl:choose>
     </xsl:for-each>
   </xsl:template>
-  <!-- 2026-10-29 — FOLIOTATION PAR COLONNES. Treize éditions (Authentiques, Code, Digeste, Institutes, Tres libri) n'ont
-       aucun <pb> : leur foliotation est dans <cb n="6a"/>, « 1ra » (folio, recto/verso, colonne), 1 449 repères. hteiml
-       n'affiche pas les <cb> : toute la foliotation de ces éditions était perdue. Même repère que les folios. -->
+  <!-- Foliotation par colonnes (<cb n="6a"/>, « 1ra ») : même repère que les folios. -->
   <xsl:template match="tei:cb[normalize-space(@n)]" priority="5">
     <span class="pb cb" id="cb{normalize-space(@n)}">[f. <xsl:value-of select="normalize-space(@n)"/>]</span>
   </xsl:template>
-  <!-- 2026-11-18 — IMAGES GALLICA (Code fr. 20120, Digeste fr. 20118) : le <cb> qui ouvre une face porte l'image IIIF de la
-       vue (@facs) ; lien a.pb.facs comme un <pb> à image de hteiml, dont dots-vue fait la vignette (manifeste :
-       sourceDesc/@facs → dots:resourceIIIFManifest). -->
+  <!-- <cb> qui ouvre une face avec l'image IIIF de la vue (@facs) : lien a.pb.facs, dont dots-vue fait la vignette
+       (manifeste : sourceDesc/@facs). -->
   <xsl:template match="tei:cb[normalize-space(@n)][@facs]" priority="6">
     <a class="pb facs cb" id="cb{normalize-space(@n)}" href="{@facs}">[f. <xsl:value-of select="normalize-space(@n)"/>]</a>
   </xsl:template>
 
-  <!-- 2026-10-29 — INSTITUTES (fr. 1064) : TEXTE TOKÉNISÉ (88 525 <w>, 10 075 <pc>). Relecture de Maxime (« quand on
-       survole, normal ? ») : les blancs de mise en forme entre les mots s'ajoutaient à l'espace que hteiml met devant
-       chaque <w> (deux espaces entre les mots), et la ponctuation, les apostrophes étaient détachées (« mort , »,
-       « n ' est »). Espacement refait d'après les jetons : une espace entre deux jetons, sauf devant . , ) ] et après
-       une apostrophe ou une parenthèse ouvrante ; espace insécable devant ; : ? ! (typographie française). -->
+  <!-- Institutes, texte tokénisé (<w>, <pc>) : une espace entre deux jetons, sauf devant . , ) ] et après une apostrophe
+       ou une parenthèse ouvrante ; espace insécable devant ; : ? ! -->
   <xsl:function name="cjc:jeton-texte" as="xs:string">
     <xsl:param name="t" as="element()"/>
     <xsl:sequence select="normalize-space(string-join(
       (if ($t/self::tei:choice) then cjc:retenue($t) else $t)//text()[not(ancestor::tei:del)], ''))"/>
   </xsl:function>
-  <!-- 2026-10-30 : texte d'une leçon de plusieurs jetons pour l'infobulle, espacé comme le texte (« l'empereeur »,
+  <!-- Texte d'une leçon de plusieurs jetons pour l'infobulle, espacé comme le texte (« l'empereeur »,
        et non « l ' empereeur » avec les blancs du TEI). -->
   <xsl:function name="cjc:lecon-texte" as="xs:string">
     <xsl:param name="b" as="element()"/>
@@ -700,10 +654,8 @@
     <xsl:if test="not(parent::tei:w) and preceding-sibling::*[1][self::tei:w or self::tei:pc]"><xsl:text> </xsl:text></xsl:if>
   </xsl:template>
 
-  <!-- 2026-10-29 — INFOBULLES DES <choice> (relecture de Maxime, Institutes). hteiml écrivait l'attribut brut et les
-       blancs du TEI (« #C : ⏎ est ⏎ ») et rien quand la leçon rejetée est vide. Infobulle refaite : d'où vient chaque
-       leçon non retenue (« C », « éd. Olivier-Martin », sigles des témoins sans #), « om. » si elle est vide, et, si le
-       texte donne une correction, qui l'a faite ou d'après quoi. -->
+  <!-- Infobulles des <choice> : provenance de chaque leçon non retenue (« C », « éd. Olivier-Martin », sigles), « om. »
+       si elle est vide, et l'auteur ou la source de la correction s'il y en a une. -->
   <xsl:function name="cjc:origine" as="xs:string">
     <xsl:param name="b" as="element()"/>
     <xsl:param name="institutes" as="xs:boolean"/>
@@ -730,14 +682,14 @@
       <xsl:attribute name="title">
         <xsl:value-of select="string-join(for $b in (* except $retenue) return
           concat(cjc:origine($b, $institutes), ' : ', if (cjc:lecon-texte($b) = '') then 'om.' else cjc:lecon-texte($b)), ' ; ')"/>
-        <!-- 2026-10-30 (relecture) : on signale la correction sans dire qui l'a faite. -->
+        <!-- On signale la correction sans dire qui l'a faite. -->
         <xsl:if test="$retenue/self::tei:corr"><xsl:text> — correction</xsl:text></xsl:if>
       </xsl:attribute>
       <xsl:apply-templates select="$retenue/node()"/>
     </span>
   </xsl:template>
 
-  <!-- 2026-10-29 — LIENS SANS CIBLE. 77 <persName ref="???"> (traducteurs anonymes des notices, en attente d'autorité) :
+  <!-- LIENS SANS CIBLE. 77 <persName ref="???"> (traducteurs anonymes des notices, en attente d'autorité) :
        hteiml en faisait un lien <a href="???" target="_blank">, qui ouvrait une page d'erreur. Nom rendu sans lien. -->
   <xsl:template match="tei:persName[@ref][not(matches(normalize-space(@ref), '^(https?:|#)'))]" priority="5">
     <xsl:variable name="h"><xsl:next-match/></xsl:variable>
