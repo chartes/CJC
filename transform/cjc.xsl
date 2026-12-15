@@ -538,17 +538,27 @@
     <span class="locus"><xsl:call-template name="cjc-locus"/></span>
   </xsl:template>
 
-  <!-- Renvois entre notices : anciens noms de fichiers du site (« authenticum.xml#fr_498 ») ramenés
-       à la ressource DoTS et à la page (part) qui contient la cible ; lien relatif. -->
+  <!-- Renvois entre notices : anciens noms de fichiers (« authenticum.xml#fr_498 ») ramenés à la ressource DoTS
+       et à la page qui contient l'ancre. Ancre absente de la table : repli sur la notice de la ressource. -->
   <xsl:template match="tei:ref[matches(@target, '^[a-z_]+\.xml#')]" priority="5">
-    <xsl:variable name="fichier" select="substring-before(@target, '#')"/>
-    <xsl:variable name="page" select="map {
+    <xsl:variable name="ancre" select="substring-after(@target, '#')"/>
+    <xsl:variable name="page" select="(map {
+      'codex.xml#bav_1063' : 'justinien_codex_notice?refId=summa_azonis_manuscrits_vatican-bibl-apostolica-vaticana',
+      'codex.xml#fr_22969' : 'justinien_codex_notice?refId=summa_azonis_manuscrits_paris-bibl-nat-de-fr-fr-22969',
+      'authenticum.xml#bl_royal20' : 'justinien_authenticum_notice?refId=trad_2_etat_3_manuscrits',
+      'authenticum.xml#fr_22970' : 'justinien_authenticum_notice?refId=trad_2_etat_3_manuscrits',
+      'authenticum.xml#fr_498' : 'justinien_authenticum_notice?refId=trad_2_etat_3_manuscrits',
+      'authenticum.xml#kbr_10467' : 'justinien_authenticum_notice?refId=trad_2_etat_3_manuscrits',
+      'digestum_vetus.xml#fr_2844' : 'justinien_digestus-vetus_notice?refId=traduction_1_paris-bibl-nat-de-fr-fr-2844',
+      'digestum_vetus.xml#fr_5245' : 'justinien_digestus-vetus_notice?refId=traduction_3_tradition-textuelle'
+    }(string(@target)), map {
       'authenticum.xml' : 'justinien_authenticum_notice?refId=fran%C3%A7aises',
       'codex.xml' : 'justinien_codex_notice?refId=sommes_code',
-      'digestum_vetus.xml' : 'justinien_digestus-vetus_notice?refId=fran%C3%A7aises' }($fichier)"/>
+      'digestum_vetus.xml' : 'justinien_digestus-vetus_notice?refId=fran%C3%A7aises'
+    }(substring-before(@target, '#')))[1]"/>
     <xsl:choose>
       <xsl:when test="$page">
-        <a class="ref" href="{$page}#{substring-after(@target, '#')}"><xsl:apply-templates/></a>
+        <a class="ref" href="{$page}#{$ancre}"><xsl:apply-templates/></a>
       </xsl:when>
       <xsl:otherwise><xsl:apply-templates/></xsl:otherwise>
     </xsl:choose>
