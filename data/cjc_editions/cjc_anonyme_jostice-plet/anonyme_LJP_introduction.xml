@@ -1,0 +1,178 @@
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="anonyme_LJP_introduction">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+			  <title>Introduction au <hi rend="i">livres de jostice et de plet</hi></title>
+        <title type="short">Introduction</title>
+			  <author xml:id="GP" ref="https://data.bnf.fr/fr/ark:/12148/cb18147756h https://www.idref.fr/181597640">Graziella Pastore</author>
+				<funder ref="https://www.wikidata.org/wiki/Q273570 https://data.bnf.fr/fr/ark:/12148/cb118634749 https://www.idref.fr/026375052">École nationale des chartes</funder>
+				<respStmt>
+					<name xml:id="MH">Mathilde Henriquet</name>
+					<resp>2015 - édition électronique</resp>
+				</respStmt>
+			</titleStmt>
+			<editionStmt n="1">
+				<p>2015, première édition électronique</p>
+			</editionStmt>
+			<extent/>
+			<publicationStmt>
+			  <date>2015</date>
+			  <idno>https://elec.chartes.psl.eu/cjc/anonyme_LJP_introduction</idno>
+				<publisher ref="https://www.chartes.psl.eu/">École nationale des chartes – PSL</publisher>
+				<address>
+          <addrLine>65, rue de Richelieu</addrLine>
+          <addrLine>75002 Paris</addrLine>
+          <addrLine>tél.: +33 (0)1 55 42 75 00</addrLine>
+          <addrLine>https://www.chartes.psl.eu/</addrLine>
+        </address>
+				<availability status="restricted"><licence target="https://creativecommons.org/licenses/by-nc-sa/4.0/">© École nationale des chartes - PSL (CC-BY-NC-SA 4.0)</licence>
+					<p>L'École nationale des chartes met à disposition cette ressource électronique
+						structurée, protégée par le code de la propriété intellectuelle sur les
+						bases de données (L341-1), selon les termes de la licence Creative
+						Commons : « Paternité - Pas d'Utilisation Commerciale - Pas de
+						Modification ; 2.0 France ». Cette licence est disponible en ligne
+						http://creativecommons.org/licenses/by-nc-nd/2.0/fr/ ou par courrier postal
+						à Creative Commons, 171 Second Street, Suite 300, San Francisco, California
+						94105, USA.</p>
+					<p>Pas d'Utilisation Commerciale : L'École nationale des chartes souhaite
+						encourager l'utilisation et l'amélioration de ses ressources électroniques,
+						pour les intérêts de l'enseignement et de la recherche. Toute autorisation
+						au-delà du champ de cette licence doit être obtenue auprès de l'École
+						nationale des chartes.</p>
+					<p>Pas de Modification : Afin de mieux servir la communauté scientifique,
+						l'École nationale des chartes s'engage à conserver et à toujours offrir
+						publiquement la version la plus à jour de ses ressources électroniques par
+						une URI pérenne. Elle s'engage à les corriger et à les améliorer, à intégrer
+						les contributions qui lui sont soumises (après validation par un comité
+						scientifique), et à référencer l'origine de ces contributions. Toute
+						modification de la ressource qui ne serait pas reversée à la version de
+						référence sous l'autorité éditoriale de l'École nationale des chartes doit
+						faire l'objet de l'accord de celle-ci, afin de ne pas disperser les
+						contributions et de permettre les meilleures conditions possibles de
+						collaboration scientifique.</p>
+					<p>Paternité : l'École nationale des chartes demande à ce que toute
+						publication dérivée de ses ressources électroniques comporte : 1) le
+						nom de l'École nationale des chartes et, pour les publications
+						électroniques, son logo 2) l'URI permettant d'accéder à la page citée sur
+						notre site, ou à la page d'accueil de la ressource 3) la date du fichier
+						source utilisé.</p>
+					<p>Tout litige soulevé par le non respect des termes de cette licence sera
+						soumis à la juridiction des tribunaux de Paris.</p>
+				</availability>
+			</publicationStmt>
+			<seriesStmt>
+				<title>Éditions en ligne de l'École des chartes</title>
+				<idno type="URI">https://elec.chartes.psl.eu</idno>
+				<idno type="vol">17bis</idno>
+			</seriesStmt>
+		  <notesStmt>
+		    <note type="citation">Graziella Pastore (éd.), Li livres de jostice et de plet 1, École nationale des chartes – PSL, 2015.</note>
+		  </notesStmt>
+			<sourceDesc>
+			  <bibl source="https://gallica.bnf.fr/ark:/12148/bpt6k6257058f">
+					<title>Li livres de jostice et de plet, publié pour la première fois d’après le
+						manuscrit unique de la Bibliothèque nationale par [P.N.] Rapetti, avec un
+						glossaire des mots hors d’usage par P. Chabaille</title>
+					<pubPlace>Paris</pubPlace>, <publisher>Firmin Didot Frères</publisher>, <date>1850</date>
+				</bibl>
+			  <msDesc source="https://archivesetmanuscrits.bnf.fr/ark:/12148/cc125305c https://gallica.bnf.fr/ark:/12148/btv1b9059006z https://portail.biblissima.fr/fr/ark:/43093/mdata6832afd8815fea22c6df8169d489e885399a6b4a">
+			    <msIdentifier>
+			      <settlement>Paris</settlement>
+			      <repository>Bibliothèque nationale de France</repository>
+			      <idno>fr. 2844</idno>
+			    </msIdentifier>
+			  </msDesc>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<projectDesc>
+				<p>L’édition numérique reproduit fidèlement la partie éditée par P.-N. Rapetti,
+					telle qu'elle apparaît dans l'édition imprimée de 1850, couplée aux sections
+					précédemment inédites, ici éditées par les soins de G. Pastore.</p>
+			</projectDesc>
+		</encodingDesc>
+	  <profileDesc>
+	    <creation><date>2015</date></creation>
+	    <langUsage>
+	      <language ident="fr"></language>
+	    </langUsage>
+      <textClass>
+        <keywords>
+          <term type="temporalCoverage">
+            <date>1200/1299</date>
+          </term>
+        </keywords>
+      </textClass>
+	  </profileDesc>
+	  <revisionDesc>
+      <change when="2026-11-17">Liens d'autorité des responsables (titleStmt) complétés et ordonnés Wikidata, BnF, Biblissima+, IdRef (2 éléments, identifiants interrogés le 17/11) ; adresses ÉLEC de l'en-tête passées de http://elec.enc.sorbonne.fr/ à https://elec.chartes.psl.eu/ (3). Aucune modification du texte édité.</change>
+      <change when="2026-11-17">Numéros des notes et des variantes écrits dans @n (ceux que calculait la feuille) : variantes en lettres (notes de variante et app à lemme), notes en chiffres, notes de l'éditeur en romains ; seg type="title" (rubrique citée) en type="rubrique". Aucune modification du texte édité.</change>
+	    <change when="2016-11" who="GP">Mise à jour du fichier</change>
+	    <change when="2015-07" who="MH">Création du fichier</change>
+	  </revisionDesc>
+	</teiHeader>
+	<text>
+		  <body>
+		    <div xml:id="anonyme_LJP_introduction_1">
+		      <head>A. Présentation de l’œuvre</head>
+		      <p><hi rend="i">Li livres de jostice et de plet</hi> (désormais LJP) est une compilation organisée en vingt livres rassemblant des dispositions du droit coutumier et des extraits traduits du <hi rend="i">Corpus juris civilis</hi> et des <hi rend="i">Decretales</hi>, le tout organisé suivant le plan du <hi rend="i">Digeste</hi> médiéval (<hi rend="i">Digeste vieux</hi>, <hi rend="i">Infortiat</hi>, <hi rend="i">Digeste neuf</hi>)<note n="1">De manière générale, les livres I-X s'appuient sur le <hi rend="i">Digestum Vetus</hi> (D. 1-24.2), les livres XI-XII sur l'<hi rend="i">Infortiatum</hi> (D. 24.3-38), et les livres XIII-XX le <hi rend="i">Digestum novum</hi> (D. 39-50).</note>.</p>
+		      <p>Cet ensemble, composé dans l’Orléanais autour de 1260, est probablement l’œuvre d’un praticien du droit ou d’un officier royal lié à l’entourage de Louis IX. Texte important pour l’étude de la réception du savant et de ses rapports avec la coutume, le LJP constitue aussi le seul témoin de l’existence d’une traduction française médiévale du <hi rend="i">Digeste neuf</hi>.</p>
+		      <p>Jusqu’à présent, l’œuvre n’était connue qu’à travers une édition partielle (éd. P.-N. Rapetti, 1850), ne livrant qu’à peine une moitié de l’ouvrage ; les extraits traduits d’après le <hi rend="i">Digeste</hi>, constituant l’essentiel du LJP, n’étaient connus qu’à travers quelques sondages lexicographiques, ne permettant pas d’études complètes sur l’ensemble de la compilation.</p>
+		      <p>L’unique manuscrit connu du LJP est conservé à Paris, à la Bibliothèque nationale de France, sous la cote <ref target="https://gallica.bnf.fr/ark:/12148/btv1b9059006z">français 2844</ref> (200 f., parchemin, 350 x 270 mm.) ; il est l’œuvre d’un seul scribe qui a travaillé dans le Centre-Ouest du domaine d’oïl entre 1260 et 1270.</p>
+		    </div>
+		    <div xml:id="anonyme_LJP_introduction_2">
+		      <head>B. Introduction de l’édition en ligne</head>
+		      <div xml:id="anonyme_LJP_introduction_2-1">
+		        <head>1. L’édition de P.-N. Rapetti et son complètement</head>
+		        <p>Le but de la présente édition est de donner à lire l’intégralité du <hi rend="i">Livre de jostice et de plet</hi> d’après le ms. Paris, BnF, fr. 2844.</p>
+		        <p>Comme l’édition partielle de P.-N. Rapetti annonce tous les chapitres qui composent le LJP, même ceux des sections que cet éditeur n’a finalement pas prises en compte, la structure formelle de l’édition de 1850 a servi de base à la création de la version numérique.</p>
+		        <p>De ce fait, l’édition numérique reproduit fidèlement la partie éditée par P.-N. Rapetti, telle qu’elle apparaît dans l’édition imprimée, couplée aux sections précédemment inédites, ici éditées par les soins de G. Pastore.</p>
+		        <p>Des conventions typographiques permettent d’identifier rapidement l’apport des deux éditeurs ; les parties éditées par P.-N. Rapetti apparaissent en noir alors que celles éditées par G. Pastore sont affichées en bleu (voir <hi rend="i">infra</hi> § 5 <ref>Liste des sections éditées par G. Pastore</ref>).</p>
+		        <p>Dans les sections édités par P.-N. Rapetti, le lecteur trouvera entre crochets [ ] le renvoi à la page de l’édition papier, alors que dans celles éditées par G. Pastore ces mêmes crochets contiennent l’indication du folio du manuscrit. Les corrections et les conjectures que P.-N. Rapetti propose au manuscrit sont indiquées entre parenthèses ( ) et affichées en italique comme dans la version imprimée.</p>
+		        <p>Une partie des noms propres évoqués dans le texte renvoie aux fiches prosopographiques disponibles dans la base de données en ligne <ref target="https://josticeetplet.huma-num.fr/">https://josticeetplet.huma-num.fr/</ref>.</p>
+		      </div>
+		      <div xml:id="anonyme_LJP_introduction_2-2">
+		        <head>2. Indications pour la lecture du texte édité par G. Pastore (dernière mise à jour : novembre 2016)</head>
+		        <p>Plusieurs passages du ms. Paris, BnF, fr. 2844 posent difficulté à l’éditeur et appellent des interventions. Le texte transmis par ce témoin est l’œuvre d’un copiste qui fait preuve d’une inattention parfois soutenue, dont témoignent des fautes de mauvaise lecture, des interprétations erronées d’une abréviation, l’omission de passages situés entre deux mots identiques ou similaires, ainsi que l’emploi d’un système de ponctuation minimal et non systématique qui peut aisément entrainer des contresens ; à sa décharge, tout au moins pour les passages qui relèvent du <hi rend="i">Digeste</hi> nouvellement édité, le scribe a sans doute recopié des modèles précédents, qui livraient déjà un texte à plusieurs endroits négligé ou corrompu.</p>
+		        <p>Dans l’édition en ligne on a cherché à rendre compte des incohérences majeures, en laissant encore en suspens certains problèmes textuels qui feront l’objet de révisions ultérieures, destinées à la fois à la mise à jour du texte en ligne et à l’édition papier. De ce fait, la version numérique signale uniquement l’essentiel des observations philologiques : elle ne fournit qu’un apparat critique minimal qui prend en compte seulement les corrections au ms. et qui ne signale que quelques passages particulièrement problématiques. Bien que toutes les interventions sur le texte aient été soigneusement argumentées, on omet ici toutes les notes explicatives et linguistiques qui, tout comme une introduction détaillée, trouveront place dans l’édition papier.</p>
+		        <div xml:id="anonyme_LJP_introduction_2-2-1">
+		          <head>§ 1 Transcription et segmentation des mots</head>
+		          <p>Le scribe distingue le plus souvent entre <hi rend="i">u/v</hi> et <hi rend="i">n</hi> (sauf occasionnellement, <hi rend="i">unel</hi> et <hi rend="i">venst</hi> pour « vuel » et « veust » P1 et P3 de <hi rend="i">voloir</hi> ; <hi rend="i">denoit</hi> pour « devoit » P3 devoir ; etc.). Afin de faciliter la lecture, on a systématiquement différencié u de v et de n, ainsi que i de j selon l’usage moderne.</p>
+		          <p>Quant à la segmentation des mots, l’usage parfois flottant du scribe a été régularisé (dans le ms. on lit <hi rend="i">di retot</hi> pour <hi rend="i">dire tot</hi>, <hi rend="i">lo cist</hi> pour <hi rend="i">l’ocist</hi>, <hi rend="i">feu lon</hi> pour <hi rend="i">feulon</hi>, <hi rend="i">au torite</hi> pour <hi rend="i">autorité</hi>, etc.) ; on a opté pour les formes <hi rend="i">li quel</hi>, <hi rend="i">la quele</hi>, etc. et <hi rend="i">puis que</hi> (en suivant, dans ce cas, l’usage assez constant et systématique du scribe) mais <hi rend="i">autel</hi>, <hi rend="i">depuis</hi>, <hi rend="i">desque</hi>, <hi rend="i">nonporquant</hi>, <hi rend="i">presque</hi>, etc. qui sont écrits tantôt en un mot, tantôt en deux ou trois.</p>
+		          <p>Les abréviations ont été développées en utilisant la forme la plus souvent utilisée lorsque le mot est écrit en toutes lettres. Quant à la résolution des abréviations par suspension, les formes <hi rend="i">que à</hi>, <hi rend="i">que il</hi>, <hi rend="i">que en</hi>, etc. ont été préférées aux formes élidées <hi rend="i">qu’à</hi>, <hi rend="i">qu’il</hi>, <hi rend="i">qu’en</hi> etc. Quelques particularités du scribe ont été conservées, comme l’usage de –<hi rend="i">x</hi> final à valeur de –<hi rend="i">us</hi> (on affiche ainsi <hi rend="i">uns fox de betes</hi>, <hi rend="i">les principax tables</hi>, <hi rend="i">se li travau estoit naturex</hi>, <hi rend="i">se fet servir à ex</hi>, etc.), et le –<hi rend="i">z</hi> final à valeur de –<hi rend="i">ez</hi> (<hi rend="i">amenz</hi> pour <hi rend="i">amenez</hi>, <hi rend="i">apareillz</hi> pour <hi rend="i">apareillez</hi>, <hi rend="i">assz</hi> pour <hi rend="i">assez</hi>, <hi rend="i">delz</hi> pour <hi rend="i">delez</hi>, <hi rend="i">donz</hi> pour <hi rend="i">donez</hi>, <hi rend="i">forsenz</hi> pour <hi rend="i">forsenez</hi>, <hi rend="i">mesfz</hi> pour <hi rend="i">mesfez</hi>, etc.), ce dernier étant sensiblement plus important dans les livres XIII-XX, contenant les extraits tirés du <hi rend="i">Digeste neuf</hi>.</p>
+		        </div>
+		        <div xml:id="anonyme_LJP_introduction_2-2-2">
+		          <head>§ 2 Intégrations et corrections</head>
+		          <p>Dans le souci de faciliter la lecture, toutes les intégrations par rapport au texte du ms. ont été placées entre chevrons ‹ › ; ces intégrations comprennent les mots ou les particules intégrées par conjecture (il s’agit, en large majorité, de l’oubli d’un signe d’abréviation de la part du scribe). Pour les seules parties puisant à l’<hi rend="i">Infortiat</hi> (livres XI et XII du LJP, f. 105rB-118vA), on affiche entre chevrons les intégrations faites d’après les deux manuscrits qui témoignent de la même traduction (à savoir, Bordeaux, bibl. mun. 354 et Rouen, bibl. mun. 794 (E 1)). Les chevrons restent vides ‹…› dans le cas d’une lacune textuelle manifeste qu’il n’est pas possible de restituer.</p>
+		          <p>Tous les mots supprimés et les leçons rejetées figurent dans l’apparat critique ; dans les notes de bas de page, la leçon retenue est suivie de la leçon rejetée et, le cas échéant, d’un extrait du texte latin ayant la fonction de faciliter la compréhension de la traduction française ou de justifier la correction (p.ex. : peser] <hi rend="i">prester</hi> dans le ms., cf. lat. <hi rend="i">rebus que pondere</hi>).</p>
+		          <p>Sauf indications contraires, le texte latin du <hi rend="i">Digeste</hi> qui apparaît dans les notes est tiré de l’édition Mommsen-Krueger (Berlin, 1870).</p>
+		        </div>
+		        <div xml:id="anonyme_LJP_introduction_2-2-3">
+		          <head>§ 3 Accentuation et ponctuation</head>
+		          <p>L’accent aigu est placé sur –<hi rend="i">e</hi> tonique à la finale et dans les terminaisons –<hi rend="i">es</hi> du participe passé masculin pluriel ; l’accent n’a pas été utilisé pour les monosyllabes en –<hi rend="i">e</hi>, -<hi rend="i">es</hi>, sauf pour distinguer les homographes (<hi rend="i">nés</hi> &lt; lat. <hi rend="i">natos</hi> ou &lt; <hi rend="i">naves</hi> / <hi rend="i">nes</hi> = <hi rend="i">ne</hi>+<hi rend="i">les</hi>) et quelques formes du verbe <hi rend="i">estre</hi> quelque peu déroutantes pour le lecteur moderne (<hi rend="i">ja sé</hi> correspondant à <hi rend="i">ja soit</hi>, ainsi que <hi rend="i">j’é</hi>, <hi rend="i">n’é</hi> à valeur de « j’ai, n’ai », etc.).</p>
+		          <p>Pour rendre la lecture plus aisée, un accent a été utilisé pour distinguer à préposition de <hi rend="i">(il) a</hi> verbe, et <hi rend="i">où</hi> pronom et adverbe de <hi rend="i">ou</hi> conjonction et préposition (= « avec »).</p>
+		        </div>
+		      </div>
+		    </div>
+		  </body>
+	</text>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</TEI>
