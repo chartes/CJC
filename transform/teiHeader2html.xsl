@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Page de titre des ressources du CJC (route /api/dts/cover), feuille autonome sur le modèle des
-     autres corpus (CID, chroniques latines). La route ne passe que le teiHeader.
-     Éditions : titre, auteurs du texte (« Anonyme (trad.) », « Justinien Ier »), éditeurs
-     scientifiques (principal), édition électronique (respStmt), manuscrits et édition imprimée de
-     référence (sourceDesc), soutien (funder, sponsor), date.
-     Notices : titre, sous-titre (title type="sub"), auteur de la notice, soutien, date. -->
+<!-- Page de titre des ressources du CJC (route /api/dts/cover), feuille autonome : titre, auteurs du texte, éditeurs,
+     édition électronique (respStmt), manuscrits et édition imprimée (sourceDesc), soutien (funder, sponsor), date. -->
 <xsl:transform version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns="http://www.w3.org/1999/xhtml"
   xmlns:tei="http://www.tei-c.org/ns/1.0"
