@@ -50,21 +50,6 @@
         <xsl:with-param name="label">Édité par </xsl:with-param>
         <xsl:with-param name="noms" select="(tei:principal, tei:editor) ! normalize-space(.)"/>
       </xsl:call-template>
-      <xsl:if test="tei:respStmt[normalize-space(tei:name) != '']">
-        <p class="editors">
-          <span class="editors-label">Édition électronique : </span>
-          <xsl:for-each select="tei:respStmt[normalize-space(tei:name) != '']">
-            <span class="editor"><xsl:value-of select="normalize-space(tei:name)"/></span>
-            <xsl:if test="normalize-space(tei:resp) != ''">
-              <span class="resp"> (<xsl:value-of select="normalize-space(tei:resp)"/>)</span>
-            </xsl:if>
-            <xsl:choose>
-              <xsl:when test="position() = last() - 1"> et </xsl:when>
-              <xsl:when test="position() &lt; last()">, </xsl:when>
-            </xsl:choose>
-          </xsl:for-each>
-        </p>
-      </xsl:if>
       <!-- Manuscrits de l'édition (sigle = msIdentifier/@xml:id), liens vers la reproduction (Gallica) ou la notice du dépôt. -->
       <xsl:variable name="mss" select="$th-sd//tei:msDesc[tei:msIdentifier] | $th-sd/tei:listWit/tei:witness[normalize-space()]"/>
       <xsl:if test="$mss">
@@ -100,10 +85,6 @@
           </xsl:if>
         </p>
       </xsl:for-each>
-      <xsl:call-template name="th-ligne">
-        <xsl:with-param name="label">Avec le soutien de </xsl:with-param>
-        <xsl:with-param name="noms" select="(tei:funder, tei:sponsor) ! normalize-space(.)"/>
-      </xsl:call-template>
       <xsl:if test="$th-date != ''">
         <span class="date"><xsl:value-of select="$th-date"/></span>
       </xsl:if>

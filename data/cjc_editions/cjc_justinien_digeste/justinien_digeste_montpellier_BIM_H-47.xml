@@ -7,6 +7,7 @@
         <author>Anonyme (trad.)</author>
         <author ref="https://www.wikidata.org/wiki/Q41866 https://data.bnf.fr/fr/ark:/12148/cb12055108q https://portail.biblissima.fr/fr/ark:/43093/ifdata11d6ca6b3fe8f7b6b0a809ee8e7980eee252c205 https://www.idref.fr/027770591">Justinien Ier</author>
         <principal xml:id="IR" ref="https://data.bnf.fr/fr/ark:/12148/cb18046228g https://www.idref.fr/20437443X">Irene Reginato</principal>
+        <principal xml:id="LD" ref="https://data.bnf.fr/fr/ark:/12148/cb17078485t https://www.idref.fr/195638638">Lucien Dugaz</principal>
         <principal ref="https://www.wikidata.org/wiki/Q28777003 https://data.bnf.fr/fr/ark:/12148/cb136157348 https://www.idref.fr/096268247">Frédéric Duval</principal>
       </titleStmt>
       <extent/>
