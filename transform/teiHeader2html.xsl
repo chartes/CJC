@@ -14,6 +14,11 @@
   <xsl:variable name="th-notice" select="exists($th-ts/tei:title[@type = 'sub'])"/>
   <xsl:variable name="th-date" select="replace(normalize-space((//tei:fileDesc/tei:publicationStmt/tei:date)[1]), '^\D*(\d{4}).*$', '$1')"/>
 
+  <!-- Période de l'édition électronique : de la plus ancienne à la plus récente des années données par
+       l'editionStmt, les respStmt et la date de publication. -->
+  <xsl:variable name="th-annees" select="for $t in ((//tei:fileDesc)[1]/tei:editionStmt, (//tei:fileDesc)[1]/tei:titleStmt/tei:respStmt/tei:resp, ((//tei:fileDesc)[1]/tei:publicationStmt/tei:date)[1]), $a in tokenize(replace(string($t), '\D+', ' '), ' ')[matches(., '^(19|20)\d\d$')] return number($a)"/>
+  <xsl:variable name="th-periode" select="if (empty($th-annees)) then normalize-space(((//tei:fileDesc)[1]/tei:publicationStmt/tei:date)[1]) else if (max($th-annees) gt min($th-annees)) then concat(min($th-annees), '-', max($th-annees)) else string(min($th-annees))"/>
+
   <xsl:template match="/">
     <html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
       <div id="aside">to delete</div>
@@ -82,7 +87,7 @@
         </p>
       </xsl:for-each>
       <xsl:if test="$th-date != ''">
-        <span class="date"><xsl:value-of select="$th-date"/></span>
+        <span class="date"><xsl:value-of select="$th-periode"/></span>
       </xsl:if>
     </div>
   </xsl:template>
